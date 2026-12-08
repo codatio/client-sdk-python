@@ -9,7 +9,6 @@ from codat_lending.api_client import ApiClient
 
 from codat_lending.api.account_balances import AccountBalances
 from codat_lending.api.banking_accounts import BankingAccounts
-from codat_lending.api.categorized_statement import CategorizedStatement
 from codat_lending.api.transaction_categories import TransactionCategories
 from codat_lending.api.transactions import Transactions
 
@@ -17,7 +16,6 @@ from codat_lending.api.transactions import Transactions
 class Banking:
     account_balances: AccountBalances
     accounts: BankingAccounts
-    categorized_statement: CategorizedStatement
     transaction_categories: TransactionCategories
     transactions: Transactions
 
@@ -27,6 +25,5 @@ class Banking:
         self.api_client = api_client
         self.account_balances = AccountBalances(api_client=self.api_client)
         self.accounts = BankingAccounts(api_client=self.api_client)
-        self.categorized_statement = CategorizedStatement(api_client=self.api_client)
         self.transaction_categories = TransactionCategories(api_client=self.api_client)
         self.transactions = Transactions(api_client=self.api_client)

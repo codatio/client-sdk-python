@@ -3,7 +3,7 @@
 
 ## Fields
 
-| Field                               | Type                                | Required                            | Description                         |
-| ----------------------------------- | ----------------------------------- | ----------------------------------- | ----------------------------------- |
-| `id`                                | *Optional[str]*                     | :heavy_minus_sign:                  | 'id' from the Accounts data type.   |
-| `name`                              | *Optional[str]*                     | :heavy_minus_sign:                  | 'name' from the Accounts data type. |
+| Field                    | Type                     | Required                 | Description              |
+| ------------------------ | ------------------------ | ------------------------ | ------------------------ |
+| `id`                     | *Optional[str]*          | :heavy_minus_sign:       | The id of the account.   |
+| `name`                   | *Optional[str]*          | :heavy_minus_sign:       | The name of the account. |

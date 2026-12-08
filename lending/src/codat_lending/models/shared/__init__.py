@@ -93,7 +93,6 @@ if TYPE_CHECKING:
     from codat_lending.models.shared.accountingtransfer import AccountingTransfer, AccountingTransferTypedDict
     from codat_lending.models.accounting_transfer_status import AccountingTransferStatus
     from codat_lending.models.shared.accountingtransfers import AccountingTransfers, AccountingTransfersTypedDict
-    from codat_lending.models.shared.accounts import Accounts, AccountsTypedDict
     from codat_lending.models.shared.accountspayabletracking import AccountsPayableTracking, AccountsPayableTrackingTypedDict
     from codat_lending.models.shared.accountsreceivabletracking import AccountsReceivableTracking, AccountsReceivableTrackingTypedDict
     from codat_lending.models.shared.agedcreditor import AgedCreditor, AgedCreditorTypedDict
@@ -171,6 +170,8 @@ if TYPE_CHECKING:
     from codat_lending.models.shared.companies import Companies, CompaniesTypedDict
     from codat_lending.models.shared.company import Company, CompanyTypedDict
     from codat_lending.models.company_details import CompanyDetails, CompanyDetailsTypedDict
+    from codat_lending.models.company_list_item import CompanyListItem, CompanyListItemTypedDict
+    from codat_lending.models.company_list_item_connection import CompanyListItemConnection, CompanyListItemConnectionTypedDict
     from codat_lending.models.shared.companyreference import CompanyReference, CompanyReferenceTypedDict
     from codat_lending.models.company_reference_links import CompanyReferenceLinks, CompanyReferenceLinksTypedDict
     from codat_lending.models.shared.companyrequestbody import CompanyRequestBody, CompanyRequestBodyTypedDict
@@ -205,7 +206,6 @@ if TYPE_CHECKING:
     from codat_lending.models.shared.dataintegritysummaries import DataIntegritySummaries, DataIntegritySummariesTypedDict
     from codat_lending.models.shared.dataintegritysummary import DataIntegritySummary, DataIntegritySummaryTypedDict
     from codat_lending.models.data_integrity_type import DataIntegrityType, DataIntegrityTypeTypedDict
-    from codat_lending.models.shared.datasource import DataSource, DataSourceTypedDict
     from codat_lending.models.shared.datastatus import DataStatus, DataStatusTypedDict
     from codat_lending.models.data_statuses import DataStatuses, DataStatusesTypedDict
     from codat_lending.models.shared.datatype import DataType
@@ -217,8 +217,6 @@ if TYPE_CHECKING:
     from codat_lending.models.shared.disputestatus import DisputeStatus
     from codat_lending.models.shared.enduploadsessionrequest import EndUploadSessionRequest, EndUploadSessionRequestTypedDict
     from codat_lending.models.end_upload_session_request_status import EndUploadSessionRequestStatus
-    from codat_lending.models.shared.enhancedcashflowitem import EnhancedCashFlowItem, EnhancedCashFlowItemTypedDict
-    from codat_lending.models.shared.enhancedcashflowtransactions import EnhancedCashFlowTransactions, EnhancedCashFlowTransactionsTypedDict
     from codat_lending.models.shared.enhancedfinancialreport import EnhancedFinancialReport, EnhancedFinancialReportTypedDict
     from codat_lending.models.shared.enhancedinvoicereportitem import EnhancedInvoiceReportItem, EnhancedInvoiceReportItemTypedDict
     from codat_lending.models.shared.enhancedinvoicesreport import EnhancedInvoicesReport, EnhancedInvoicesReportTypedDict
@@ -466,7 +464,6 @@ if TYPE_CHECKING:
     from codat_lending.models.shared.accountingtransfers import AccountingTransfersTypedDict as AccountingTransfersTypedDict
     from codat_lending.models.shared.accountspayabletracking import AccountsPayableTrackingTypedDict as AccountsPayableTrackingTypedDict
     from codat_lending.models.shared.accountsreceivabletracking import AccountsReceivableTrackingTypedDict as AccountsReceivableTrackingTypedDict
-    from codat_lending.models.shared.accounts import AccountsTypedDict as AccountsTypedDict
     from codat_lending.models.shared.agedcreditor import AgedCreditorTypedDict as AgedCreditorTypedDict
     from codat_lending.models.shared.agedcurrencyoutstanding import AgedCurrencyOutstandingTypedDict as AgedCurrencyOutstandingTypedDict
     from codat_lending.models.shared.ageddebtor import AgedDebtorTypedDict as AgedDebtorTypedDict
@@ -569,7 +566,6 @@ if TYPE_CHECKING:
     from codat_lending.models.shared.dataintegritystatuses import DataIntegrityStatusesTypedDict as DataIntegrityStatusesTypedDict
     from codat_lending.models.shared.dataintegritysummaries import DataIntegritySummariesTypedDict as DataIntegritySummariesTypedDict
     from codat_lending.models.shared.dataintegritysummary import DataIntegritySummaryTypedDict as DataIntegritySummaryTypedDict
-    from codat_lending.models.shared.datasource import DataSourceTypedDict as DataSourceTypedDict
     from codat_lending.models.shared.datastatus import DataStatusTypedDict as DataStatusTypedDict
     from codat_lending.models.shared.datatype import DataType as DataType
     from codat_lending.models.data_types import DataTypes as DataTypes
@@ -580,8 +576,6 @@ if TYPE_CHECKING:
     from codat_lending.models.shared.disputestatus import DisputeStatus as DisputeStatus
     from codat_lending.models.end_upload_session_request_status import EndUploadSessionRequestStatus as EndUploadSessionRequestStatus
     from codat_lending.models.shared.enduploadsessionrequest import EndUploadSessionRequestTypedDict as EndUploadSessionRequestTypedDict
-    from codat_lending.models.shared.enhancedcashflowitem import EnhancedCashFlowItemTypedDict as EnhancedCashFlowItemTypedDict
-    from codat_lending.models.shared.enhancedcashflowtransactions import EnhancedCashFlowTransactionsTypedDict as EnhancedCashFlowTransactionsTypedDict
     from codat_lending.models.shared.enhancedfinancialreport import EnhancedFinancialReportTypedDict as EnhancedFinancialReportTypedDict
     from codat_lending.models.shared.enhancedinvoicereportitem import EnhancedInvoiceReportItemTypedDict as EnhancedInvoiceReportItemTypedDict
     from codat_lending.models.shared.enhancedinvoicesreport import EnhancedInvoicesReportTypedDict as EnhancedInvoicesReportTypedDict
@@ -919,12 +913,10 @@ _dynamic_imports: dict[str, tuple[str, str]] = {
     'AccountingTransferTypedDict': ('codat_lending.models.shared.accountingtransfer', 'AccountingTransferTypedDict'),
     'AccountingTransfers': ('codat_lending.models.shared.accountingtransfers', 'AccountingTransfers'),
     'AccountingTransfersTypedDict': ('codat_lending.models.shared.accountingtransfers', 'AccountingTransfersTypedDict'),
-    'Accounts': ('codat_lending.models.shared.accounts', 'Accounts'),
     'AccountsPayableTracking': ('codat_lending.models.shared.accountspayabletracking', 'AccountsPayableTracking'),
     'AccountsPayableTrackingTypedDict': ('codat_lending.models.shared.accountspayabletracking', 'AccountsPayableTrackingTypedDict'),
     'AccountsReceivableTracking': ('codat_lending.models.shared.accountsreceivabletracking', 'AccountsReceivableTracking'),
     'AccountsReceivableTrackingTypedDict': ('codat_lending.models.shared.accountsreceivabletracking', 'AccountsReceivableTrackingTypedDict'),
-    'AccountsTypedDict': ('codat_lending.models.shared.accounts', 'AccountsTypedDict'),
     'AgedCreditor': ('codat_lending.models.shared.agedcreditor', 'AgedCreditor'),
     'AgedCreditorTypedDict': ('codat_lending.models.shared.agedcreditor', 'AgedCreditorTypedDict'),
     'AgedCurrencyOutstanding': ('codat_lending.models.shared.agedcurrencyoutstanding', 'AgedCurrencyOutstanding'),
@@ -1069,6 +1061,10 @@ _dynamic_imports: dict[str, tuple[str, str]] = {
     'Company': ('codat_lending.models.shared.company', 'Company'),
     'CompanyDetails': ('codat_lending.models.company_details', 'CompanyDetails'),
     'CompanyDetailsTypedDict': ('codat_lending.models.company_details', 'CompanyDetailsTypedDict'),
+    'CompanyListItem': ('codat_lending.models.company_list_item', 'CompanyListItem'),
+    'CompanyListItemConnection': ('codat_lending.models.company_list_item_connection', 'CompanyListItemConnection'),
+    'CompanyListItemConnectionTypedDict': ('codat_lending.models.company_list_item_connection', 'CompanyListItemConnectionTypedDict'),
+    'CompanyListItemTypedDict': ('codat_lending.models.company_list_item', 'CompanyListItemTypedDict'),
     'CompanyReference': ('codat_lending.models.shared.companyreference', 'CompanyReference'),
     'CompanyReferenceLinks': ('codat_lending.models.company_reference_links', 'CompanyReferenceLinks'),
     'CompanyReferenceLinksTypedDict': ('codat_lending.models.company_reference_links', 'CompanyReferenceLinksTypedDict'),
@@ -1138,8 +1134,6 @@ _dynamic_imports: dict[str, tuple[str, str]] = {
     'DataIntegritySummaryTypedDict': ('codat_lending.models.shared.dataintegritysummary', 'DataIntegritySummaryTypedDict'),
     'DataIntegrityType': ('codat_lending.models.data_integrity_type', 'DataIntegrityType'),
     'DataIntegrityTypeTypedDict': ('codat_lending.models.data_integrity_type', 'DataIntegrityTypeTypedDict'),
-    'DataSource': ('codat_lending.models.shared.datasource', 'DataSource'),
-    'DataSourceTypedDict': ('codat_lending.models.shared.datasource', 'DataSourceTypedDict'),
     'DataStatus': ('codat_lending.models.shared.datastatus', 'DataStatus'),
     'DataStatusTypedDict': ('codat_lending.models.shared.datastatus', 'DataStatusTypedDict'),
     'DataStatuses': ('codat_lending.models.data_statuses', 'DataStatuses'),
@@ -1157,10 +1151,6 @@ _dynamic_imports: dict[str, tuple[str, str]] = {
     'EndUploadSessionRequest': ('codat_lending.models.shared.enduploadsessionrequest', 'EndUploadSessionRequest'),
     'EndUploadSessionRequestStatus': ('codat_lending.models.end_upload_session_request_status', 'EndUploadSessionRequestStatus'),
     'EndUploadSessionRequestTypedDict': ('codat_lending.models.shared.enduploadsessionrequest', 'EndUploadSessionRequestTypedDict'),
-    'EnhancedCashFlowItem': ('codat_lending.models.shared.enhancedcashflowitem', 'EnhancedCashFlowItem'),
-    'EnhancedCashFlowItemTypedDict': ('codat_lending.models.shared.enhancedcashflowitem', 'EnhancedCashFlowItemTypedDict'),
-    'EnhancedCashFlowTransactions': ('codat_lending.models.shared.enhancedcashflowtransactions', 'EnhancedCashFlowTransactions'),
-    'EnhancedCashFlowTransactionsTypedDict': ('codat_lending.models.shared.enhancedcashflowtransactions', 'EnhancedCashFlowTransactionsTypedDict'),
     'EnhancedFinancialReport': ('codat_lending.models.shared.enhancedfinancialreport', 'EnhancedFinancialReport'),
     'EnhancedFinancialReportTypedDict': ('codat_lending.models.shared.enhancedfinancialreport', 'EnhancedFinancialReportTypedDict'),
     'EnhancedInvoiceReportItem': ('codat_lending.models.shared.enhancedinvoicereportitem', 'EnhancedInvoiceReportItem'),

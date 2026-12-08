@@ -267,10 +267,6 @@ asyncio.run(main())
 * [get](docs/sdks/codatlendingaccounts/README.md#get) - Get account
 * [list](docs/sdks/codatlendingaccounts/README.md#list) - List accounts
 
-### [Banking.CategorizedStatement](docs/sdks/categorizedstatement/README.md)
-
-* [get](docs/sdks/categorizedstatement/README.md#get) - Get categorized bank statement
-
 ### [Banking.TransactionCategories](docs/sdks/transactioncategories/README.md)
 
 * [get](docs/sdks/transactioncategories/README.md#get) - Get transaction category

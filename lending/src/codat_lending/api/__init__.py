@@ -14,7 +14,6 @@ from codat_lending.api.bill_credit_notes import BillCreditNotes
 from codat_lending.api.bill_payments import BillPayments
 from codat_lending.api.bills import Bills
 from codat_lending.api.cash_flow import CashFlow
-from codat_lending.api.categorized_statement import CategorizedStatement
 from codat_lending.api.companies import Companies
 from codat_lending.api.company_info import CompanyInfo
 from codat_lending.api.connections import Connections

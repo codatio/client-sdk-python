@@ -30,7 +30,6 @@ class ExcelReportTypes(str, Enum):
     AUDIT = 'audit'
     ENHANCED_FINANCIALS = 'enhancedFinancials'
     ENHANCED_INVOICES = 'enhancedInvoices'
-    ENHANCED_CASH_FLOW = 'enhancedCashFlow'
     @classmethod
     def from_json(cls, json_str: str) -> Self:
         """Create an instance of ExcelReportTypes from a JSON string"""

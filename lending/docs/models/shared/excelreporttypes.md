@@ -16,4 +16,3 @@ value = ExcelReportTypes.AUDIT
 | `AUDIT`               | audit                 |
 | `ENHANCED_FINANCIALS` | enhancedFinancials    |
 | `ENHANCED_INVOICES`   | enhancedInvoices      |
-| `ENHANCED_CASH_FLOW`  | enhancedCashFlow      |

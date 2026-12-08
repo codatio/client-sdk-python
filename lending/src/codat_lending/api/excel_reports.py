@@ -21,7 +21,6 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 from pydantic import Field
 from typing import Any
 from typing_extensions import Annotated
-from codat_lending.models.shared.accounts import Accounts
 from codat_lending.models.shared.companies import Companies
 from codat_lending.models.shared.company import Company
 from codat_lending.models.shared.connections import Connections

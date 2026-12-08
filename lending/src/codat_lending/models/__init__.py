@@ -97,7 +97,6 @@ from codat_lending.models.shared.accountingsuppliers import AccountingSuppliers
 from codat_lending.models.accounting_tracking_category import AccountingTrackingCategory
 from codat_lending.models.shared.accountingtransfer import AccountingTransfer
 from codat_lending.models.shared.accountingtransfers import AccountingTransfers
-from codat_lending.models.shared.accounts import Accounts
 from codat_lending.models.shared.accountspayabletracking import AccountsPayableTracking
 from codat_lending.models.shared.accountsreceivabletracking import AccountsReceivableTracking
 from codat_lending.models.shared.agedcreditor import AgedCreditor
@@ -173,6 +172,8 @@ from codat_lending.models.shared.commercetransactions import CommerceTransaction
 from codat_lending.models.shared.companies import Companies
 from codat_lending.models.shared.company import Company
 from codat_lending.models.company_details import CompanyDetails
+from codat_lending.models.company_list_item import CompanyListItem
+from codat_lending.models.company_list_item_connection import CompanyListItemConnection
 from codat_lending.models.shared.companyreference import CompanyReference
 from codat_lending.models.company_reference_links import CompanyReferenceLinks
 from codat_lending.models.shared.companyrequestbody import CompanyRequestBody
@@ -206,7 +207,6 @@ from codat_lending.models.shared.dataintegritystatuses import DataIntegrityStatu
 from codat_lending.models.shared.dataintegritysummaries import DataIntegritySummaries
 from codat_lending.models.shared.dataintegritysummary import DataIntegritySummary
 from codat_lending.models.data_integrity_type import DataIntegrityType
-from codat_lending.models.shared.datasource import DataSource
 from codat_lending.models.shared.datastatus import DataStatus
 from codat_lending.models.data_statuses import DataStatuses
 from codat_lending.models.shared.datatype import DataType
@@ -215,8 +215,6 @@ from codat_lending.models.shared.directcostprototype import DirectCostPrototype
 from codat_lending.models.shared.directincomelineitem import DirectIncomeLineItem
 from codat_lending.models.shared.disputestatus import DisputeStatus
 from codat_lending.models.shared.enduploadsessionrequest import EndUploadSessionRequest
-from codat_lending.models.shared.enhancedcashflowitem import EnhancedCashFlowItem
-from codat_lending.models.shared.enhancedcashflowtransactions import EnhancedCashFlowTransactions
 from codat_lending.models.shared.enhancedfinancialreport import EnhancedFinancialReport
 from codat_lending.models.shared.enhancedinvoicereportitem import EnhancedInvoiceReportItem
 from codat_lending.models.shared.enhancedinvoicesreport import EnhancedInvoicesReport
@@ -318,6 +316,7 @@ from codat_lending.models.shared.sourceaccountprototype import SourceAccountProt
 from codat_lending.models.source_account_v2 import SourceAccountV2
 from codat_lending.models.shared.sourceaccountv2prototype import SourceAccountV2Prototype
 from codat_lending.models.shared.sourceref import SourceRef
+from codat_lending.models.source_type import SourceType
 from codat_lending.models.shared.startuploadsessionrequest import StartUploadSessionRequest
 from codat_lending.models.shared.status import Status
 from codat_lending.models.shared.supplementaldata import SupplementalData
