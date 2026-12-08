@@ -35,6 +35,8 @@ from codat_bankfeeds.models.shared.company import Company
 from codat_bankfeeds.models.shared.companyaccesstoken import CompanyAccessToken
 from codat_bankfeeds.models.company_details import CompanyDetails
 from codat_bankfeeds.models.shared.companyinformation import CompanyInformation
+from codat_bankfeeds.models.company_list_item import CompanyListItem
+from codat_bankfeeds.models.company_list_item_connection import CompanyListItemConnection
 from codat_bankfeeds.models.shared.companyreference import CompanyReference
 from codat_bankfeeds.models.company_reference_links import CompanyReferenceLinks
 from codat_bankfeeds.models.shared.companyrequestbody import CompanyRequestBody
@@ -89,6 +91,7 @@ from codat_bankfeeds.models.shared.sourceaccountv2batchcreateresult import Sourc
 from codat_bankfeeds.models.shared.sourceaccountv2prototype import SourceAccountV2Prototype
 from codat_bankfeeds.models.shared.sourceaccountwebhook import SourceAccountWebhook
 from codat_bankfeeds.models.shared.sourceaccountwebhookpayload import SourceAccountWebhookPayload
+from codat_bankfeeds.models.source_type import SourceType
 from codat_bankfeeds.models.shared.startscheduledsyncresult import StartScheduledSyncResult
 from codat_bankfeeds.models.supplemental_data import SupplementalData
 from codat_bankfeeds.models.shared.syncstatusresult import SyncStatusResult

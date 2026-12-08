@@ -1,6 +1,6 @@
 [project]
 name = "codat-bankfeeds"
-version = "13.0.0"
+version = "14.0.0"
 description = "Set up bank feeds from accounts in your application to supported accounting software."
 authors = [{ name = "Codat", email = "support@codat.io" }]
 readme = "README-PYPI.md"
