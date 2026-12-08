@@ -21,7 +21,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, model_serializer
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated, NotRequired, TypedDict
-from codat_sync_for_payables.models.shared.company import Company, CompanyTypedDict
+from codat_sync_for_payables.models.company_list_item import CompanyListItem, CompanyListItemTypedDict
 from codat_sync_for_payables.models.shared.links import Links, LinksTypedDict
 from typing import Optional, Set
 from typing_extensions import Self
@@ -39,7 +39,7 @@ class Companies(BaseModel):
     page_size: int = Field(description="Number of items to return in results array.", alias="pageSize")
     total_results: int = Field(description="Total number of items.", alias="totalResults")
     links: Links = Field(alias="_links")
-    results: Optional[List[Company]] = None
+    results: Optional[List[CompanyListItem]] = None
     __properties: ClassVar[List[str]] = ["pageNumber", "pageSize", "totalResults", "_links", "results"]
 
     model_config = ConfigDict(
@@ -107,7 +107,7 @@ class Companies(BaseModel):
             "pageSize": obj.get("pageSize"),
             "totalResults": obj.get("totalResults"),
             "_links": Links.from_dict(obj["_links"]) if obj.get("_links") is not None else None,
-            "results": [Company.from_dict(_item) for _item in obj["results"]] if obj.get("results") is not None else None
+            "results": [CompanyListItem.from_dict(_item) for _item in obj["results"]] if obj.get("results") is not None else None
         })
         return _obj
 
@@ -121,4 +121,4 @@ class CompaniesTypedDict(TypedDict):
     page_size: NotRequired[int]
     total_results: NotRequired[int]
     links: NotRequired[LinksTypedDict]
-    results: NotRequired[Optional[List[CompanyTypedDict]]]
+    results: NotRequired[Optional[List[CompanyListItemTypedDict]]]
