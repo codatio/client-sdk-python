@@ -8,7 +8,7 @@ from __future__ import annotations
 import importlib.metadata
 
 __title__: str = "codat-platform"
-__version__: str = "6.0.0"
+__version__: str = "7.0.0"
 __openapi_doc_version__: str = "3.0.0"
 __gen_version__: str = "1.0.0"
 

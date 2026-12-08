@@ -22,6 +22,8 @@ if TYPE_CHECKING:
     from codat_platform.models.shared.company import Company, CompanyTypedDict
     from codat_platform.models.shared.companyaccesstoken import CompanyAccessToken, CompanyAccessTokenTypedDict
     from codat_platform.models.shared.companydetails import CompanyDetails, CompanyDetailsTypedDict
+    from codat_platform.models.company_list_item import CompanyListItem, CompanyListItemTypedDict
+    from codat_platform.models.company_list_item_connection import CompanyListItemConnection, CompanyListItemConnectionTypedDict
     from codat_platform.models.company_product_webhook import CompanyProductWebhook, CompanyProductWebhookTypedDict
     from codat_platform.models.company_product_webhook_payload import CompanyProductWebhookPayload, CompanyProductWebhookPayloadTypedDict
     from codat_platform.models.shared.companyreference import CompanyReference, CompanyReferenceTypedDict
@@ -230,6 +232,10 @@ _dynamic_imports: dict[str, tuple[str, str]] = {
     'CompanyAccessTokenTypedDict': ('codat_platform.models.shared.companyaccesstoken', 'CompanyAccessTokenTypedDict'),
     'CompanyDetails': ('codat_platform.models.shared.companydetails', 'CompanyDetails'),
     'CompanyDetailsTypedDict': ('codat_platform.models.shared.companydetails', 'CompanyDetailsTypedDict'),
+    'CompanyListItem': ('codat_platform.models.company_list_item', 'CompanyListItem'),
+    'CompanyListItemConnection': ('codat_platform.models.company_list_item_connection', 'CompanyListItemConnection'),
+    'CompanyListItemConnectionTypedDict': ('codat_platform.models.company_list_item_connection', 'CompanyListItemConnectionTypedDict'),
+    'CompanyListItemTypedDict': ('codat_platform.models.company_list_item', 'CompanyListItemTypedDict'),
     'CompanyProductWebhook': ('codat_platform.models.company_product_webhook', 'CompanyProductWebhook'),
     'CompanyProductWebhookPayload': ('codat_platform.models.company_product_webhook_payload', 'CompanyProductWebhookPayload'),
     'CompanyProductWebhookPayloadTypedDict': ('codat_platform.models.company_product_webhook_payload', 'CompanyProductWebhookPayloadTypedDict'),

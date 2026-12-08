@@ -189,3 +189,13 @@ Based on:
 - [python v6.0.0] platform
 ### Releases
 - [PyPI v6.0.0] https://pypi.org/project/codat-platform/6.0.0 - platform
+
+## 2026-12-08 11:29:12
+### Changes
+Based on:
+- OpenAPI Doc 3.0.0 https://raw.githubusercontent.com/codatio/oas/main/yaml/Codat-Platform.yaml
+- codat sdk-codegen 11b991fbd10297d651634b63aa710cde99e7310a
+### Generated
+- [python v7.0.0] platform
+### Releases
+- [PyPI v7.0.0] https://pypi.org/project/codat-platform/7.0.0 - platform
