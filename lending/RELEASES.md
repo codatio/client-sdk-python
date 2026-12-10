@@ -245,6 +245,11 @@ Based on:
 Based on:
 - OpenAPI Doc 3.0.0 https://raw.githubusercontent.com/codatio/oas/main/yaml/Codat-Lending.yaml
 - codat sdk-codegen 11b991fbd10297d651634b63aa710cde99e7310a
+### Breaking changes
+- `companies.list` now returns `CompanyListItem` items instead of `Company`. On list items, `redirect` and each data connection's `link_url` are optional.
+- Removed `banking.categorized_statement.get` and `ExcelReportTypes.ENHANCED_CASH_FLOW`. The enhanced cash flow endpoint behind them was retired in October 2026.
+### New
+- `include_link_urls` option on `companies.list`. From 2 April 2027, List companies only returns `redirect` and `link_url` when it is `True`, so set it now if you use them. Earlier versions of this SDK fail to parse List companies responses from that date.
 ### Generated
 - [python v13.0.0] lending
 ### Releases
