@@ -34,6 +34,8 @@ if TYPE_CHECKING:
     from codat_sync_for_expenses.models.company_details import CompanyDetails, CompanyDetailsTypedDict
     from codat_sync_for_expenses.models.company_information import CompanyInformation, CompanyInformationTypedDict
     from codat_sync_for_expenses.models.company_information_type import CompanyInformationType
+    from codat_sync_for_expenses.models.company_list_item import CompanyListItem, CompanyListItemTypedDict
+    from codat_sync_for_expenses.models.company_list_item_connection import CompanyListItemConnection, CompanyListItemConnectionTypedDict
     from codat_sync_for_expenses.models.shared.companyreference import CompanyReference, CompanyReferenceTypedDict
     from codat_sync_for_expenses.models.company_reference_links import CompanyReferenceLinks, CompanyReferenceLinksTypedDict
     from codat_sync_for_expenses.models.shared.companyrequestbody import CompanyRequestBody, CompanyRequestBodyTypedDict
@@ -371,6 +373,10 @@ _dynamic_imports: dict[str, tuple[str, str]] = {
     'CompanyInformationSchemasType': ('codat_sync_for_expenses.models.shared.companyinformation', 'CompanyInformationSchemasType'),
     'CompanyInformationType': ('codat_sync_for_expenses.models.company_information_type', 'CompanyInformationType'),
     'CompanyInformationTypedDict': ('codat_sync_for_expenses.models.company_information', 'CompanyInformationTypedDict'),
+    'CompanyListItem': ('codat_sync_for_expenses.models.company_list_item', 'CompanyListItem'),
+    'CompanyListItemConnection': ('codat_sync_for_expenses.models.company_list_item_connection', 'CompanyListItemConnection'),
+    'CompanyListItemConnectionTypedDict': ('codat_sync_for_expenses.models.company_list_item_connection', 'CompanyListItemConnectionTypedDict'),
+    'CompanyListItemTypedDict': ('codat_sync_for_expenses.models.company_list_item', 'CompanyListItemTypedDict'),
     'CompanyReference': ('codat_sync_for_expenses.models.shared.companyreference', 'CompanyReference'),
     'CompanyReferenceLinks': ('codat_sync_for_expenses.models.company_reference_links', 'CompanyReferenceLinks'),
     'CompanyReferenceLinksTypedDict': ('codat_sync_for_expenses.models.company_reference_links', 'CompanyReferenceLinksTypedDict'),

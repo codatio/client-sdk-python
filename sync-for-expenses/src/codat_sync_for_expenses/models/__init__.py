@@ -41,6 +41,8 @@ from codat_sync_for_expenses.models.shared.company import Company
 from codat_sync_for_expenses.models.shared.companyconfiguration import CompanyConfiguration
 from codat_sync_for_expenses.models.company_details import CompanyDetails
 from codat_sync_for_expenses.models.company_information import CompanyInformation
+from codat_sync_for_expenses.models.company_list_item import CompanyListItem
+from codat_sync_for_expenses.models.company_list_item_connection import CompanyListItemConnection
 from codat_sync_for_expenses.models.shared.companyreference import CompanyReference
 from codat_sync_for_expenses.models.company_reference_links import CompanyReferenceLinks
 from codat_sync_for_expenses.models.shared.companyrequestbody import CompanyRequestBody
@@ -107,6 +109,7 @@ from codat_sync_for_expenses.models.shared.reimbursableexpensetransaction import
 from codat_sync_for_expenses.models.shared.reimbursableexpensetransactionline import ReimbursableExpenseTransactionLine
 from codat_sync_for_expenses.models.shared.reimbursementcontactref import ReimbursementContactRef
 from codat_sync_for_expenses.models.shared.schema_transaction import SchemaTransaction
+from codat_sync_for_expenses.models.source_type import SourceType
 from codat_sync_for_expenses.models.shared.status import Status
 from codat_sync_for_expenses.models.shared.supplementaldata import SupplementalData
 from codat_sync_for_expenses.models.shared.supplier import Supplier
