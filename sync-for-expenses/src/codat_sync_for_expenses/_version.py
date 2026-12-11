@@ -8,7 +8,7 @@ from __future__ import annotations
 import importlib.metadata
 
 __title__: str = "codat-sync-for-expenses"
-__version__: str = "10.0.0"
+__version__: str = "10.0.1"
 __openapi_doc_version__: str = "prealpha"
 __gen_version__: str = "1.0.0"
 

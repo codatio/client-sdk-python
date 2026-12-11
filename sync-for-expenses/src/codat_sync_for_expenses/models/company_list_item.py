@@ -18,6 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, model_serializer
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated, NotRequired, TypedDict
@@ -39,6 +40,7 @@ class CompanyListItem(BaseModel):
     name: str = Field(description="The name of the company")
     description: Optional[str] = Field(default=None, description="A description of the property.")
     redirect: Optional[str] = Field(default=None, description="The `redirect` [Link URL](https://docs.codat.io/auth-flow/authorize-hosted-link) enabling the customer to start their auth flow journey for the company.")
+    redirect_expiry_utc: Optional[datetime] = Field(default=None, description="The UTC date and time when the `redirect` Link URL stops working. Absent when the URL does not expire.", alias="redirectExpiryUtc")
     last_sync: Optional[str] = Field(default=None, description="Date of the transfer transaction as recorded in the accounting software.", alias="lastSync")
     created: Optional[str] = Field(default=None, description="Date of the transfer transaction as recorded in the accounting software.")
     created_by_user_name: Optional[str] = Field(default=None, description="Name of user that created the company in Codat.", alias="createdByUserName")
@@ -48,7 +50,7 @@ class CompanyListItem(BaseModel):
     reference_parent_company: Optional[CompanyReference] = Field(default=None, description="The parent entity or controlling organization of this company. Null if the company has no parent.", alias="referenceParentCompany")
     reference_subsidiary_companies: Optional[List[CompanyReference]] = Field(default=None, description="A list of subsidiary companies owned or controlled by this entity. Empty if the company has no children.", alias="referenceSubsidiaryCompanies")
     data_connections: Optional[List[CompanyListItemConnection]] = Field(default=None, alias="dataConnections")
-    __properties: ClassVar[List[str]] = ["id", "name", "description", "redirect", "lastSync", "created", "createdByUserName", "products", "tags", "ownerUserIds", "referenceParentCompany", "referenceSubsidiaryCompanies", "dataConnections"]
+    __properties: ClassVar[List[str]] = ["id", "name", "description", "redirect", "redirectExpiryUtc", "lastSync", "created", "createdByUserName", "products", "tags", "ownerUserIds", "referenceParentCompany", "referenceSubsidiaryCompanies", "dataConnections"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -122,6 +124,7 @@ class CompanyListItem(BaseModel):
             "name": obj.get("name"),
             "description": obj.get("description"),
             "redirect": obj.get("redirect"),
+            "redirectExpiryUtc": obj.get("redirectExpiryUtc"),
             "lastSync": obj.get("lastSync"),
             "created": obj.get("created"),
             "createdByUserName": obj.get("createdByUserName"),
@@ -144,6 +147,7 @@ class CompanyListItemTypedDict(TypedDict):
     name: NotRequired[str]
     description: NotRequired[Optional[str]]
     redirect: NotRequired[Optional[str]]
+    redirect_expiry_utc: NotRequired[Optional[datetime]]
     last_sync: NotRequired[Optional[str]]
     created: NotRequired[Optional[str]]
     created_by_user_name: NotRequired[Optional[str]]
