@@ -341,6 +341,14 @@ For example, you can use the querying to filter companies tagged with a specific
 - Region: `region != uk`
 - Owning team and region: `region = uk && owningTeam = invoice-finance`
 
+## Link URLs
+
+Each company's `redirect` and each data connection's `linkUrl` are [Link URLs](https://docs.codat.io/auth-flow/authorize-hosted-link) your customers use to authorize access to their data.
+
+> **Change on 2 April 2027**
+>
+> From 2 April 2027, *List companies* only returns `redirect` and `linkUrl` when `includeLinkUrls` is `true`. If you use them, set `includeLinkUrls=true` now so nothing changes for you on that date. To get the Link URL for one company, use [Get company](https://docs.codat.io/bank-feeds-api#/operations/get-company).
+
 ### Example Usage: List of Companies
 
 <!-- UsageSnippet language="python" operationID="list-companies" method="get" path="/companies" example="List of Companies" -->
@@ -368,6 +376,30 @@ with CodatBankFeeds(
 ### Example Usage: One company
 
 <!-- UsageSnippet language="python" operationID="list-companies" method="get" path="/companies" example="One company" -->
+```python
+from codat_bankfeeds import CodatBankFeeds
+from codat_bankfeeds.models import shared
+
+
+with CodatBankFeeds(
+    security=shared.Security(
+        auth_header="Basic BASE_64_ENCODED(API_KEY)",
+    ),
+) as codat_bank_feeds:
+
+    res = codat_bank_feeds.companies.list(request={
+        "order_by": "-modifiedDate",
+        "query": "id=e3334455-1aed-4e71-ab43-6bccf12092ee",
+        "tags": "region=uk && team=invoice-finance",
+    })
+
+    # Handle response
+    print(res)
+
+```
+### Example Usage: Without Link URLs
+
+<!-- UsageSnippet language="python" operationID="list-companies" method="get" path="/companies" example="Without Link URLs" -->
 ```python
 from codat_bankfeeds import CodatBankFeeds
 from codat_bankfeeds.models import shared

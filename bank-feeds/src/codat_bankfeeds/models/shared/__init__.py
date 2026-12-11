@@ -30,6 +30,8 @@ if TYPE_CHECKING:
     from codat_bankfeeds.models.shared.companyaccesstoken import CompanyAccessToken, CompanyAccessTokenTypedDict
     from codat_bankfeeds.models.company_details import CompanyDetails, CompanyDetailsTypedDict
     from codat_bankfeeds.models.shared.companyinformation import CompanyInformation, CompanyInformationTypedDict
+    from codat_bankfeeds.models.company_list_item import CompanyListItem, CompanyListItemTypedDict
+    from codat_bankfeeds.models.company_list_item_connection import CompanyListItemConnection, CompanyListItemConnectionTypedDict
     from codat_bankfeeds.models.shared.companyreference import CompanyReference, CompanyReferenceTypedDict
     from codat_bankfeeds.models.company_reference_links import CompanyReferenceLinks, CompanyReferenceLinksTypedDict
     from codat_bankfeeds.models.shared.companyrequestbody import CompanyRequestBody, CompanyRequestBodyTypedDict
@@ -240,6 +242,10 @@ _dynamic_imports: dict[str, tuple[str, str]] = {
     'CompanyDetailsTypedDict': ('codat_bankfeeds.models.company_details', 'CompanyDetailsTypedDict'),
     'CompanyInformation': ('codat_bankfeeds.models.shared.companyinformation', 'CompanyInformation'),
     'CompanyInformationTypedDict': ('codat_bankfeeds.models.shared.companyinformation', 'CompanyInformationTypedDict'),
+    'CompanyListItem': ('codat_bankfeeds.models.company_list_item', 'CompanyListItem'),
+    'CompanyListItemConnection': ('codat_bankfeeds.models.company_list_item_connection', 'CompanyListItemConnection'),
+    'CompanyListItemConnectionTypedDict': ('codat_bankfeeds.models.company_list_item_connection', 'CompanyListItemConnectionTypedDict'),
+    'CompanyListItemTypedDict': ('codat_bankfeeds.models.company_list_item', 'CompanyListItemTypedDict'),
     'CompanyReference': ('codat_bankfeeds.models.shared.companyreference', 'CompanyReference'),
     'CompanyReferenceLinks': ('codat_bankfeeds.models.company_reference_links', 'CompanyReferenceLinks'),
     'CompanyReferenceLinksTypedDict': ('codat_bankfeeds.models.company_reference_links', 'CompanyReferenceLinksTypedDict'),

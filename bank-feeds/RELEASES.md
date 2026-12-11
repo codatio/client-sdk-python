@@ -959,3 +959,17 @@ Based on:
 - [python v13.0.0] bank-feeds
 ### Releases
 - [PyPI v13.0.0] https://pypi.org/project/codat-bankfeeds/13.0.0 - bank-feeds
+
+## 2026-12-08 11:30:08
+### Changes
+Based on:
+- OpenAPI Doc 3.0.0 https://raw.githubusercontent.com/codatio/oas/main/yaml/Codat-Bank-Feeds.yaml
+- codat sdk-codegen 11b991fbd10297d651634b63aa710cde99e7310a
+### Breaking changes
+- `companies.list` now returns `CompanyListItem` items instead of `Company`. On list items, `redirect` and each data connection's `link_url` are optional.
+### New
+- `include_link_urls` option on `companies.list`. From 2 April 2027, List companies only returns `redirect` and `link_url` when it is `True`, so set it now if you use them. Earlier versions of this SDK fail to parse List companies responses from that date.
+### Generated
+- [python v14.0.0] bank-feeds
+### Releases
+- [PyPI v14.0.0] https://pypi.org/project/codat-bankfeeds/14.0.0 - bank-feeds

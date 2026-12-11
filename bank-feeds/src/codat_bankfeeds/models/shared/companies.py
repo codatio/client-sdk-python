@@ -21,7 +21,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, model_serializer
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated, NotRequired, TypedDict
-from codat_bankfeeds.models.shared.company import Company, CompanyTypedDict
+from codat_bankfeeds.models.company_list_item import CompanyListItem, CompanyListItemTypedDict
 from codat_bankfeeds.models.shared.links import Links, LinksTypedDict
 from typing import Optional, Set
 from typing_extensions import Self
@@ -35,7 +35,7 @@ class Companies(BaseModel):
     """
     Companies
     """ # noqa: E501
-    results: Optional[List[Company]] = None
+    results: Optional[List[CompanyListItem]] = None
     page_number: int = Field(description="Current page number.", alias="pageNumber")
     page_size: int = Field(description="Number of items to return in results array.", alias="pageSize")
     total_results: int = Field(description="Total number of items.", alias="totalResults")
@@ -103,7 +103,7 @@ class Companies(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "results": [Company.from_dict(_item) for _item in obj["results"]] if obj.get("results") is not None else None,
+            "results": [CompanyListItem.from_dict(_item) for _item in obj["results"]] if obj.get("results") is not None else None,
             "pageNumber": obj.get("pageNumber"),
             "pageSize": obj.get("pageSize"),
             "totalResults": obj.get("totalResults"),
@@ -117,7 +117,7 @@ class Companies(BaseModel):
 
 class CompaniesTypedDict(TypedDict):
     """TypedDict variant of Companies, for dict-literal request/response inputs."""
-    results: NotRequired[Optional[List[CompanyTypedDict]]]
+    results: NotRequired[Optional[List[CompanyListItemTypedDict]]]
     page_number: NotRequired[int]
     page_size: NotRequired[int]
     total_results: NotRequired[int]
