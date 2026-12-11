@@ -973,3 +973,13 @@ Based on:
 - [python v14.0.0] bank-feeds
 ### Releases
 - [PyPI v14.0.0] https://pypi.org/project/codat-bankfeeds/14.0.0 - bank-feeds
+
+## 2026-12-11 14:32:02
+### Changes
+Based on:
+- OpenAPI Doc 3.0.0 https://raw.githubusercontent.com/codatio/oas/main/yaml/Codat-Bank-Feeds.yaml
+- codat sdk-codegen 37cd85e664ae449d6a9dfb93ce3faebe488aa035
+### Generated
+- [python v14.0.1] bank-feeds
+### Releases
+- [PyPI v14.0.1] https://pypi.org/project/codat-bankfeeds/14.0.1 - bank-feeds
