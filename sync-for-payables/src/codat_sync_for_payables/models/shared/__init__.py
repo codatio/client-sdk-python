@@ -35,6 +35,8 @@ if TYPE_CHECKING:
     from codat_sync_for_payables.models.shared.company import Company, CompanyTypedDict
     from codat_sync_for_payables.models.company_details import CompanyDetails, CompanyDetailsTypedDict
     from codat_sync_for_payables.models.shared.companyinformation import CompanyInformation, CompanyInformationTypedDict
+    from codat_sync_for_payables.models.company_list_item import CompanyListItem, CompanyListItemTypedDict
+    from codat_sync_for_payables.models.company_list_item_connection import CompanyListItemConnection, CompanyListItemConnectionTypedDict
     from codat_sync_for_payables.models.shared.companyreference import CompanyReference, CompanyReferenceTypedDict
     from codat_sync_for_payables.models.company_reference_links import CompanyReferenceLinks, CompanyReferenceLinksTypedDict
     from codat_sync_for_payables.models.shared.companyrequestbody import CompanyRequestBody, CompanyRequestBodyTypedDict
@@ -194,6 +196,10 @@ _dynamic_imports: dict[str, tuple[str, str]] = {
     'CompanyDetailsTypedDict': ('codat_sync_for_payables.models.company_details', 'CompanyDetailsTypedDict'),
     'CompanyInformation': ('codat_sync_for_payables.models.shared.companyinformation', 'CompanyInformation'),
     'CompanyInformationTypedDict': ('codat_sync_for_payables.models.shared.companyinformation', 'CompanyInformationTypedDict'),
+    'CompanyListItem': ('codat_sync_for_payables.models.company_list_item', 'CompanyListItem'),
+    'CompanyListItemConnection': ('codat_sync_for_payables.models.company_list_item_connection', 'CompanyListItemConnection'),
+    'CompanyListItemConnectionTypedDict': ('codat_sync_for_payables.models.company_list_item_connection', 'CompanyListItemConnectionTypedDict'),
+    'CompanyListItemTypedDict': ('codat_sync_for_payables.models.company_list_item', 'CompanyListItemTypedDict'),
     'CompanyReference': ('codat_sync_for_payables.models.shared.companyreference', 'CompanyReference'),
     'CompanyReferenceLinks': ('codat_sync_for_payables.models.company_reference_links', 'CompanyReferenceLinks'),
     'CompanyReferenceLinksTypedDict': ('codat_sync_for_payables.models.company_reference_links', 'CompanyReferenceLinksTypedDict'),

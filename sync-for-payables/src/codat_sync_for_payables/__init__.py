@@ -67,6 +67,8 @@ from codat_sync_for_payables.models.shared.companies import Companies
 from codat_sync_for_payables.models.shared.company import Company
 from codat_sync_for_payables.models.company_details import CompanyDetails
 from codat_sync_for_payables.models.shared.companyinformation import CompanyInformation
+from codat_sync_for_payables.models.company_list_item import CompanyListItem
+from codat_sync_for_payables.models.company_list_item_connection import CompanyListItemConnection
 from codat_sync_for_payables.models.shared.companyreference import CompanyReference
 from codat_sync_for_payables.models.company_reference_links import CompanyReferenceLinks
 from codat_sync_for_payables.models.shared.companyrequestbody import CompanyRequestBody
@@ -95,6 +97,7 @@ from codat_sync_for_payables.models.push_operation_ref import PushOperationRef
 from codat_sync_for_payables.models.push_operation_status import PushOperationStatus
 from codat_sync_for_payables.models.push_operations import PushOperations
 from codat_sync_for_payables.models.source_modified_date import SourceModifiedDate
+from codat_sync_for_payables.models.source_type import SourceType
 from codat_sync_for_payables.models.status import Status
 from codat_sync_for_payables.models.shared.supplier import Supplier
 from codat_sync_for_payables.models.shared.supplierprototype import SupplierPrototype
