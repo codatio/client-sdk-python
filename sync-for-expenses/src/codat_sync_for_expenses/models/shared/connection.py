@@ -19,6 +19,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_serializer
 from typing import Any, ClassVar, Dict, List, Optional
 from codat_sync_for_expenses.models.shared.dataconnectionerror import DataConnectionError, DataConnectionErrorTypedDict
@@ -47,13 +48,14 @@ class Connection(BaseModel):
     source_type: SourceType = Field(description="The type of platform of the connection.", alias="sourceType")
     platform_name: str = Field(description="Name of integration connected to company.", alias="platformName")
     link_url: str = Field(description="The link URL your customers can use to authorize access to their business application.", alias="linkUrl")
+    link_url_expiry_utc: Optional[datetime] = Field(default=None, description="The UTC date and time when the `linkUrl` stops working. Absent when the URL does not expire.", alias="linkUrlExpiryUtc")
     status: DataConnectionStatus
     last_sync: Optional[str] = Field(default=None, description="Date of the transfer transaction as recorded in the accounting software.", alias="lastSync")
     created: str = Field(description="Date of the transfer transaction as recorded in the accounting software.")
     data_connection_errors: OptionalNullable[List[DataConnectionError]] = Field(default=UNSET, alias="dataConnectionErrors")
     connection_info: OptionalNullable[Dict[str, Any]] = Field(default=UNSET, alias="connectionInfo")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "integrationId", "integrationKey", "sourceId", "sourceType", "platformName", "linkUrl", "status", "lastSync", "created", "dataConnectionErrors", "connectionInfo"]
+    __properties: ClassVar[List[str]] = ["id", "integrationId", "integrationKey", "sourceId", "sourceType", "platformName", "linkUrl", "linkUrlExpiryUtc", "status", "lastSync", "created", "dataConnectionErrors", "connectionInfo"]
 
     @field_validator('source_type')
     def source_type_validate_enum(cls, value):
@@ -134,6 +136,7 @@ class Connection(BaseModel):
             "sourceType": obj.get("sourceType"),
             "platformName": obj.get("platformName"),
             "linkUrl": obj.get("linkUrl"),
+            "linkUrlExpiryUtc": obj.get("linkUrlExpiryUtc"),
             "status": obj.get("status"),
             "lastSync": obj.get("lastSync"),
             "created": obj.get("created"),
@@ -160,6 +163,7 @@ class ConnectionTypedDict(TypedDict):
     source_type: NotRequired[SourceType]
     platform_name: NotRequired[str]
     link_url: NotRequired[str]
+    link_url_expiry_utc: NotRequired[Optional[datetime]]
     status: DataConnectionStatus
     last_sync: NotRequired[Optional[str]]
     created: NotRequired[str]
