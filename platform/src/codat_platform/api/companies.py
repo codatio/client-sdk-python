@@ -143,6 +143,7 @@ class ListCompaniesRequestTypedDict(TypedDict):
     query: NotRequired[Annotated[Optional[str], Field(description="Codat query string. [Read more](https://docs.codat.io/using-the-api/querying).")]]
     order_by: NotRequired[Annotated[Optional[str], Field(description="Field to order results by. [Read more](https://docs.codat.io/using-the-api/ordering-results).")]]
     tags: NotRequired[Annotated[Optional[str], Field(description="Filter companies by tags using the \"equals\" (=), \"not equals\" (!=), and \"contains\" (~) operators with [Codat’s query language](https://docs.codat.io/using-the-api/querying).")]]
+    include_link_urls: NotRequired[Annotated[Optional[bool], Field(description="Set to `true` to return each company's `redirect` [Link URL](https://docs.codat.io/auth-flow/authorize-hosted-link) and each data connection's `linkUrl`. From 2 April 2027, these fields are left out unless this is `true`.")]]
 
 
 class ListCompaniesRequest(BaseModel):
@@ -152,6 +153,7 @@ class ListCompaniesRequest(BaseModel):
     query: Annotated[Optional[str], Field(description="Codat query string. [Read more](https://docs.codat.io/using-the-api/querying).")] = None
     order_by: Annotated[Optional[str], Field(description="Field to order results by. [Read more](https://docs.codat.io/using-the-api/ordering-results).")] = None
     tags: Annotated[Optional[str], Field(description="Filter companies by tags using the \"equals\" (=), \"not equals\" (!=), and \"contains\" (~) operators with [Codat’s query language](https://docs.codat.io/using-the-api/querying).")] = None
+    include_link_urls: Annotated[Optional[bool], Field(description="Set to `true` to return each company's `redirect` [Link URL](https://docs.codat.io/auth-flow/authorize-hosted-link) and each data connection's `linkUrl`. From 2 April 2027, these fields are left out unless this is `true`.")] = None
 
     @model_serializer(mode="wrap")
     def _serialize_drop_none(self, handler):
@@ -1462,6 +1464,7 @@ class Companies:
                 query=request.query,
                 order_by=request.order_by,
                 tags=request.tags,
+                include_link_urls=request.include_link_urls,
                 _request_auth=None,
                 _content_type=None,
                 _headers=dict(http_headers) if http_headers else None,
@@ -1576,6 +1579,7 @@ class Companies:
         query,
         order_by,
         tags,
+        include_link_urls,
         _request_auth,
         _content_type,
         _headers,
@@ -1617,6 +1621,10 @@ class Companies:
         if tags is not None:
             
             _query_params.append(('tags', tags))
+            
+        if include_link_urls is not None:
+            
+            _query_params.append(('includeLinkUrls', include_link_urls))
             
         # process the header parameters
         # process the form parameters

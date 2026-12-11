@@ -30,6 +30,8 @@ from codat_platform.models.shared.companies import Companies
 from codat_platform.models.shared.company import Company
 from codat_platform.models.shared.companyaccesstoken import CompanyAccessToken
 from codat_platform.models.shared.companydetails import CompanyDetails
+from codat_platform.models.company_list_item import CompanyListItem
+from codat_platform.models.company_list_item_connection import CompanyListItemConnection
 from codat_platform.models.company_product_webhook import CompanyProductWebhook
 from codat_platform.models.company_product_webhook_payload import CompanyProductWebhookPayload
 from codat_platform.models.shared.companyreference import CompanyReference
