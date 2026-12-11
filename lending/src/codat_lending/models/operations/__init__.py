@@ -90,10 +90,6 @@ from codat_lending.api.cash_flow import (
     GetAccountingCashFlowStatementRequest,
     GetAccountingCashFlowStatementRequestTypedDict,
 )
-from codat_lending.api.categorized_statement import (
-    GetCategorizedBankStatementRequest,
-    GetCategorizedBankStatementRequestTypedDict,
-)
 from codat_lending.api.companies import (
     CreateCompanyRequest,
     CreateCompanyRequestTypedDict,

@@ -30,10 +30,10 @@ class AccountRef(BaseModel):
         serialized = handler(self)
         return {k: v for k, v in serialized.items() if v is not None}
     """
-    Data types that reference an account, for example bill and invoice line items, use an accountRef that includes the ID and name of the linked account.
+    An account reference containing the account id and name.
     """ # noqa: E501
-    id: Optional[str] = Field(default=None, description="'id' from the Accounts data type.")
-    name: Optional[str] = Field(default=None, description="'name' from the Accounts data type.")
+    id: Optional[str] = Field(default=None, description="The id of the account.")
+    name: Optional[str] = Field(default=None, description="The name of the account.")
     __properties: ClassVar[List[str]] = ["id", "name"]
 
     model_config = ConfigDict(

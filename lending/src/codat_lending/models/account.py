@@ -23,7 +23,7 @@ import json
 from pydantic import BeforeValidator, PlainSerializer, BaseModel, ConfigDict, Field, model_serializer
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from codat_lending.models.shared.accountidentifiers import AccountIdentifiers, AccountIdentifiersTypedDict
-from codat_lending.models.shared.sourceref import SourceRef, SourceRefTypedDict
+from codat_lending.models.report_source_reference import ReportSourceReference, ReportSourceReferenceTypedDict
 from typing import Optional, Set
 from typing_extensions import Annotated, Self, NotRequired, TypedDict
 
@@ -37,7 +37,7 @@ class Account(BaseModel):
     Account
     """ # noqa: E501
     id: Optional[str] = Field(default=None, description="The ID of the account from the provider.")
-    source_ref: Optional[SourceRef] = Field(default=None, alias="sourceRef")
+    source_ref: Optional[ReportSourceReference] = Field(default=None, alias="sourceRef")
     platform_name: Optional[str] = Field(default=None, description="Name of the banking data source, e.g. \"Plaid\".", alias="platformName")
     account_provider: Optional[str] = Field(default=None, description="The bank or other financial institution providing the account.", alias="accountProvider")
     account_name: Optional[str] = Field(default=None, description="The name of the account according to the provider.", alias="accountName")
@@ -105,7 +105,7 @@ class Account(BaseModel):
 
         _obj = cls.model_validate({
             "id": obj.get("id"),
-            "sourceRef": SourceRef.from_dict(obj["sourceRef"]) if obj.get("sourceRef") is not None else None,
+            "sourceRef": ReportSourceReference.from_dict(obj["sourceRef"]) if obj.get("sourceRef") is not None else None,
             "platformName": obj.get("platformName"),
             "accountProvider": obj.get("accountProvider"),
             "accountName": obj.get("accountName"),
@@ -123,7 +123,7 @@ class Account(BaseModel):
 class AccountTypedDict(TypedDict):
     """TypedDict variant of Account, for dict-literal request/response inputs."""
     id: NotRequired[Optional[str]]
-    source_ref: NotRequired[Optional[SourceRefTypedDict]]
+    source_ref: NotRequired[Optional[ReportSourceReferenceTypedDict]]
     platform_name: NotRequired[Optional[str]]
     account_provider: NotRequired[Optional[str]]
     account_name: NotRequired[Optional[str]]
