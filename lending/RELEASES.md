@@ -254,3 +254,13 @@ Based on:
 - [python v13.0.0] lending
 ### Releases
 - [PyPI v13.0.0] https://pypi.org/project/codat-lending/13.0.0 - lending
+
+## 2026-12-11 14:58:23
+### Changes
+Based on:
+- OpenAPI Doc 3.0.0 https://raw.githubusercontent.com/codatio/oas/main/yaml/Codat-Lending.yaml
+- codat sdk-codegen 37cd85e664ae449d6a9dfb93ce3faebe488aa035
+### Generated
+- [python v13.1.0] lending
+### Releases
+- [PyPI v13.1.0] https://pypi.org/project/codat-lending/13.1.0 - lending
