@@ -18,6 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, model_serializer
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated, NotRequired, TypedDict
@@ -38,6 +39,7 @@ class CompanyDetails(BaseModel):
     name: str = Field(description="The name of the company")
     description: Optional[str] = Field(default=None, description="Additional information about the company. This can be used to store foreign IDs, references, etc.")
     redirect: str = Field(description="The `redirect` [Link URL](https://docs.codat.io/auth-flow/authorize-hosted-link) enabling the customer to start their auth flow journey for the company.")
+    redirect_expiry_utc: Optional[datetime] = Field(default=None, description="The UTC date and time when the `redirect` Link URL stops working. Absent when the URL does not expire.", alias="redirectExpiryUtc")
     last_sync: Optional[str] = Field(default=None, description="In Codat's data model, dates and times are represented using the <a class=\"external\" href=\"https://en.wikipedia.org/wiki/ISO_8601\" target=\"_blank\">ISO 8601 standard</a>. Date and time fields are formatted as strings; for example:  ``` 2020-10-08T22:40:50Z 2021-01-01T00:00:00 ```    When syncing data that contains `DateTime` fields from Codat, make sure you support the following cases when reading time information:  - Coordinated Universal Time (UTC): `2021-11-15T06:00:00Z` - Unqualified local time: `2021-11-15T01:00:00` - UTC time offsets: `2021-11-15T01:00:00-05:00`  > Time zones >  > Not all dates from Codat will contain information about time zones.   > Where it is not available from the underlying platform, Codat will return these as times local to the business whose data has been synced.", alias="lastSync")
     created: Optional[str] = Field(default=None, description="In Codat's data model, dates and times are represented using the <a class=\"external\" href=\"https://en.wikipedia.org/wiki/ISO_8601\" target=\"_blank\">ISO 8601 standard</a>. Date and time fields are formatted as strings; for example:  ``` 2020-10-08T22:40:50Z 2021-01-01T00:00:00 ```    When syncing data that contains `DateTime` fields from Codat, make sure you support the following cases when reading time information:  - Coordinated Universal Time (UTC): `2021-11-15T06:00:00Z` - Unqualified local time: `2021-11-15T01:00:00` - UTC time offsets: `2021-11-15T01:00:00-05:00`  > Time zones >  > Not all dates from Codat will contain information about time zones.   > Where it is not available from the underlying platform, Codat will return these as times local to the business whose data has been synced.")
     created_by_user_name: Optional[str] = Field(default=None, description="Name of user that created the company in Codat.", alias="createdByUserName")
@@ -46,7 +48,7 @@ class CompanyDetails(BaseModel):
     owner_user_ids: Optional[List[str]] = Field(default=None, description="The IDs of the users assigned as owners of the company in the Codat Portal. Empty if the company has no owners assigned. Owners are managed in the Codat Portal and can't be set via the API.", alias="ownerUserIds")
     reference_parent_company: Optional[CompanyReference] = Field(default=None, description="The parent entity or controlling organization of this company. Null if the company has no parent.", alias="referenceParentCompany")
     reference_subsidiary_companies: Optional[List[CompanyReference]] = Field(default=None, description="A list of subsidiary companies owned or controlled by this entity. Empty if the company has no children.", alias="referenceSubsidiaryCompanies")
-    __properties: ClassVar[List[str]] = ["id", "name", "description", "redirect", "lastSync", "created", "createdByUserName", "products", "tags", "ownerUserIds", "referenceParentCompany", "referenceSubsidiaryCompanies"]
+    __properties: ClassVar[List[str]] = ["id", "name", "description", "redirect", "redirectExpiryUtc", "lastSync", "created", "createdByUserName", "products", "tags", "ownerUserIds", "referenceParentCompany", "referenceSubsidiaryCompanies"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -113,6 +115,7 @@ class CompanyDetails(BaseModel):
             "name": obj.get("name"),
             "description": obj.get("description"),
             "redirect": obj.get("redirect"),
+            "redirectExpiryUtc": obj.get("redirectExpiryUtc"),
             "lastSync": obj.get("lastSync"),
             "created": obj.get("created"),
             "createdByUserName": obj.get("createdByUserName"),
@@ -134,6 +137,7 @@ class CompanyDetailsTypedDict(TypedDict):
     name: NotRequired[str]
     description: NotRequired[Optional[str]]
     redirect: NotRequired[str]
+    redirect_expiry_utc: NotRequired[Optional[datetime]]
     last_sync: NotRequired[Optional[str]]
     created: NotRequired[Optional[str]]
     created_by_user_name: NotRequired[Optional[str]]
