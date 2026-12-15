@@ -18,6 +18,7 @@ from codat_lending.models.accounting_journal_entry_data_type import AccountingJo
 import pprint
 import re  # noqa: F401
 import json
+from pydantic_core import to_jsonable_python
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_serializer
 from typing import Any, ClassVar, Dict, List, Optional
@@ -68,7 +69,7 @@ class ContactReference(BaseModel):
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
         # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(self.to_dict(), default=to_jsonable_python)
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
