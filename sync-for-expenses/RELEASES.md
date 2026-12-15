@@ -811,3 +811,13 @@ Based on:
 - [python v10.0.0] sync-for-expenses
 ### Releases
 - [PyPI v10.0.0] https://pypi.org/project/codat-sync-for-expenses/10.0.0 - sync-for-expenses
+
+## 2026-12-15 09:48:16
+### Changes
+Based on:
+- OpenAPI Doc prealpha https://raw.githubusercontent.com/codatio/oas/main/yaml/Codat-Sync-Expenses.yaml
+- codat sdk-codegen ed4afdf10c5126530d4f4fda8d492a34d16e4df5
+### Generated
+- [python v10.1.0] sync-for-expenses
+### Releases
+- [PyPI v10.1.0] https://pypi.org/project/codat-sync-for-expenses/10.1.0 - sync-for-expenses
