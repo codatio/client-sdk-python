@@ -17,7 +17,9 @@ from __future__ import annotations
 import pprint
 import re  # noqa: F401
 import json
+from pydantic_core import to_jsonable_python
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, model_serializer
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated, NotRequired, TypedDict
@@ -38,6 +40,7 @@ class CompanyDetails(BaseModel):
     name: str = Field(description="The name of the company")
     description: Optional[str] = Field(default=None, description="A description of the property.")
     redirect: str = Field(description="The `redirect` [Link URL](https://docs.codat.io/auth-flow/authorize-hosted-link) enabling the customer to start their auth flow journey for the company.")
+    redirect_expiry_utc: Optional[datetime] = Field(default=None, description="The UTC date and time when the `redirect` Link URL stops working. Absent when the URL does not expire.", alias="redirectExpiryUtc")
     last_sync: Optional[str] = Field(default=None, description="Date of the transfer transaction as recorded in the accounting software.", alias="lastSync")
     created: Optional[str] = Field(default=None, description="Date of the transfer transaction as recorded in the accounting software.")
     created_by_user_name: Optional[str] = Field(default=None, description="Name of user that created the company in Codat.", alias="createdByUserName")
@@ -46,7 +49,7 @@ class CompanyDetails(BaseModel):
     owner_user_ids: Optional[List[str]] = Field(default=None, description="The IDs of the users assigned as owners of the company in the Codat Portal. Empty if the company has no owners assigned. Owners are managed in the Codat Portal and can't be set via the API.", alias="ownerUserIds")
     reference_parent_company: Optional[CompanyReference] = Field(default=None, description="The parent entity or controlling organization of this company. Null if the company has no parent.", alias="referenceParentCompany")
     reference_subsidiary_companies: Optional[List[CompanyReference]] = Field(default=None, description="A list of subsidiary companies owned or controlled by this entity. Empty if the company has no children.", alias="referenceSubsidiaryCompanies")
-    __properties: ClassVar[List[str]] = ["id", "name", "description", "redirect", "lastSync", "created", "createdByUserName", "products", "tags", "ownerUserIds", "referenceParentCompany", "referenceSubsidiaryCompanies"]
+    __properties: ClassVar[List[str]] = ["id", "name", "description", "redirect", "redirectExpiryUtc", "lastSync", "created", "createdByUserName", "products", "tags", "ownerUserIds", "referenceParentCompany", "referenceSubsidiaryCompanies"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -62,7 +65,7 @@ class CompanyDetails(BaseModel):
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
         # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(self.to_dict(), default=to_jsonable_python)
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -113,6 +116,7 @@ class CompanyDetails(BaseModel):
             "name": obj.get("name"),
             "description": obj.get("description"),
             "redirect": obj.get("redirect"),
+            "redirectExpiryUtc": obj.get("redirectExpiryUtc"),
             "lastSync": obj.get("lastSync"),
             "created": obj.get("created"),
             "createdByUserName": obj.get("createdByUserName"),
@@ -134,6 +138,7 @@ class CompanyDetailsTypedDict(TypedDict):
     name: NotRequired[str]
     description: NotRequired[Optional[str]]
     redirect: NotRequired[str]
+    redirect_expiry_utc: NotRequired[Optional[datetime]]
     last_sync: NotRequired[Optional[str]]
     created: NotRequired[Optional[str]]
     created_by_user_name: NotRequired[Optional[str]]
