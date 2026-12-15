@@ -163,3 +163,13 @@ Based on:
 - [python v11.0.0] sync-for-payables
 ### Releases
 - [PyPI v11.0.0] https://pypi.org/project/codat-sync-for-payables/11.0.0 - sync-for-payables
+
+## 2026-12-15 09:50:04
+### Changes
+Based on:
+- OpenAPI Doc 3.0.0 https://raw.githubusercontent.com/codatio/oas/main/yaml/Codat-Sync-Payables.yaml
+- codat sdk-codegen ed4afdf10c5126530d4f4fda8d492a34d16e4df5
+### Generated
+- [python v11.1.0] sync-for-payables
+### Releases
+- [PyPI v11.1.0] https://pypi.org/project/codat-sync-for-payables/11.1.0 - sync-for-payables
